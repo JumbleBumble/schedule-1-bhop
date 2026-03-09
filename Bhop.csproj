@@ -1,0 +1,50 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- Target framework is selected per-configuration so the Mono build
+		     runs on the game/MelonLoader's .NET Framework runtime. -->
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+	    <LangVersion>10.0</LangVersion>
+		<Configurations>Debug_IL2CPP;Debug_Mono</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Debug_IL2CPP' Or '$(Configuration)'=='Release_IL2CPP'">
+		<TargetFramework>net6.0</TargetFramework>
+		<DefineConstants>MELONLOADER_IL2CPP</DefineConstants>
+		<AssemblyName>Bhop_IL2CPP</AssemblyName>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Debug_Mono' Or '$(Configuration)'=='Release_Mono'">
+		<TargetFramework>net472</TargetFramework>
+		<DefineConstants>MELONLOADER_MONO</DefineConstants>
+		<AssemblyName>Bhop_Mono</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+        <PackageReference Include="LavaGang.MelonLoader" Version="0.7.0" />
+        <PackageReference Include="Lib.Harmony" Version="2.3.5" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Reference Include="Assembly-CSharp">
+	    <HintPath>..\..\..\..\..\SteamLibrary\steamapps\common\Schedule I\Schedule I_Data\Managed\Assembly-CSharp.dll</HintPath>
+	  </Reference>
+	  <Reference Include="FishNet.Runtime">
+	    <HintPath>..\..\..\..\..\SteamLibrary\steamapps\common\Schedule I\Schedule I_Data\Managed\FishNet.Runtime.dll</HintPath>
+	  </Reference>
+	  <Reference Include="UnityEngine">
+	    <HintPath>..\..\..\..\..\SteamLibrary\steamapps\common\Schedule I\Schedule I_Data\Managed\UnityEngine.dll</HintPath>
+	  </Reference>
+	  <Reference Include="UnityEngine.CoreModule">
+	    <HintPath>..\..\..\..\..\SteamLibrary\steamapps\common\Schedule I\Schedule I_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+	  </Reference>
+	  <Reference Include="UnityEngine.InputLegacyModule">
+	    <HintPath>..\..\..\..\..\SteamLibrary\steamapps\common\Schedule I\Schedule I_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+	  </Reference>
+	  <Reference Include="UnityEngine.PhysicsModule">
+	    <HintPath>..\..\..\..\..\SteamLibrary\steamapps\common\Schedule I\Schedule I_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
+</Project>
